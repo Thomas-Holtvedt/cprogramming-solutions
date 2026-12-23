@@ -372,7 +372,7 @@ float fahr_to_celsius(float fahr)
 }
 
 // Exercise 1_16 + 17
-#define MAXLINE 10//00
+#define MAXLINE 1000
 
 //Declarations
 int getline(char line[], int maxline);
@@ -408,13 +408,32 @@ void c1_16()
 	}
 }
 
+void c1_17()
+{
+	//Revise the main routine of the longest-line program so it will correctly print the length of 
+	//arbitrary long input lines, and as much as possible of the text.
+	
+	// Print the longest input line
+	int len;               //Current line length
+	int max;               //Maximum length seen so far
+	char line[MAXLINE];    //Current input line
+	char longest[MAXLINE]; //Longest line saved here
+	
+	max = 0;
+	while ((len = getline(line, MAXLINE)) > 0)
+	{
+			if (len == MAXLINE -1)
+			{
+				line[MAXLINE-2] = '\n'; //End is already set as \0
+			}
+		if (len > 80)
+		{
+			printf("%s", line);
+		}
+	}
+}
 
-
-
-
-
-
-//Declarations
+//Definitions
 //Read a line into s, return length
 int getline(char s[], int lim)
 {
